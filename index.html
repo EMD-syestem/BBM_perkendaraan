@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>BBM Perkendaraan</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div id="vehicleReportSection" class="card main-content hidden">
+        <h2> Report BBM per Kendaraan</h2>
+
+        <!-- 🔹 Filter tanggal dan tombol aksi -->
+        <div class="action-buttons">
+          <label>
+            Dari:
+            <input type="date" id="vehicleStartDate">
+          </label>
+          <label>
+            Sampai:
+            <input type="date" id="vehicleEndDate">
+          </label>
+          <button onclick="loadVehicleReport()">🔄 Refresh Data</button>
+          <button onclick="downloadTableAsExcel('vehicleReportTable', 'Report_BBM_Per_Kendaraan')">⬇️ Download Excel</button>
+        </div>
+
+        <!-- 🔹 Header tabel tetap -->
+        <div class="table-header">
+          <table class="report-table" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr id="vehicleReportHeader">
+                <th>Kendaraan</th>
+                <th>Tanggal</th>
+                <th>Total (L)</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+
+        <!-- 🔹 Isi tabel bisa di-scroll -->
+        <div class="table-body" style="max-height:70vh; overflow-y:auto; overflow-x:auto;">
+          <table id="vehicleReportTable" class="report-table" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse;">
+            <tbody id="vehicleReportBody">
+              <tr>
+                <td colspan="3">Memuat data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+<script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

@@ -1,0 +1,637 @@
+/* ==================================================
+   GLOBAL & BACKGROUND
+================================================== */
+body {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+
+  font-family: "Inter", sans-serif;
+  color: var(--text-primary, #e0f0ff);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 9, 20, 0.48) 0%,
+      rgba(5, 12, 25, 0.30) 45%,
+      rgba(3, 8, 18, 0.68) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 15%,
+      rgba(30, 110, 190, 0.25),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(40, 150, 220, 0.22),
+      transparent 60%
+    ),
+    url("https://raw.githubusercontent.com/EMD-syestem/MNT-Projek--indoper/main/web.jpg");
+
+  background-color: #070d18;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* CAHAYA BAGIAN BAWAH */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22vh;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(40, 150, 230, 0.18),
+      rgba(40, 120, 200, 0.06) 40%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* =========================================================
+   PREMIUM 3D THICK GLASS - REPORT BBM PER KENDARAAN
+========================================================= */
+
+#vehicleReportSection {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+
+  width: 100%;
+  min-height: 82vh;
+
+  padding: 25px;
+
+  border-radius: 24px;
+
+  /* KACA TEBAL */
+  background:
+    linear-gradient(
+      145deg,
+      rgba(225, 245, 255, 0.15),
+      rgba(40, 105, 155, 0.10) 35%,
+      rgba(5, 18, 38, 0.78) 100%
+    );
+
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+  border: 1.5px solid rgba(190, 230, 255, 0.48);
+
+  /* KEDALAMAN KACA */
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.30),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.45),
+    inset 2px 0 5px rgba(100, 190, 255, 0.12),
+    0 15px 35px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(35, 150, 255, 0.15);
+
+  overflow: hidden;
+}
+
+/* CAHAYA PANTULAN KACA */
+#vehicleReportSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.16),
+      transparent 23%,
+      transparent 75%,
+      rgba(60, 170, 255, 0.10)
+    );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* GARIS CAHAYA BAGIAN ATAS */
+#vehicleReportSection::after {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: 7%;
+  width: 86%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(150, 220, 255, 0.9),
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(70, 180, 255, 0.8);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   JUDUL REPORT
+========================================================= */
+
+#vehicleReportSection h2 {
+  position: relative;
+
+  margin: 0 0 24px;
+  padding: 0 0 15px;
+
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  color: #e8f7ff;
+
+  text-shadow:
+    0 0 10px rgba(70, 180, 255, 0.65),
+    0 2px 4px rgba(0, 0, 0, 0.8);
+
+  border-bottom: 1px solid rgba(150, 210, 255, 0.28);
+}
+
+/* =========================================================
+   PANEL FILTER DAN TOMBOL
+========================================================= */
+
+#vehicleReportSection .action-buttons {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 13px;
+
+  padding: 15px;
+
+  margin-bottom: 20px;
+
+  border-radius: 15px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(210, 240, 255, 0.12),
+    rgba(10, 35, 65, 0.42)
+  );
+
+  border: 1px solid rgba(170, 220, 255, 0.28);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.20),
+    0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+#vehicleReportSection .action-buttons label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #cceaff;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* INPUT TANGGAL */
+#vehicleReportSection .action-buttons input[type="date"] {
+  box-sizing: border-box;
+
+  min-height: 38px;
+  padding: 7px 10px;
+
+  color: #e5f6ff;
+  color-scheme: dark;
+
+  background: rgba(4, 17, 35, 0.75);
+
+  border: 1px solid rgba(120, 195, 255, 0.45);
+  border-radius: 9px;
+
+  outline: none;
+
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 2px 5px rgba(80, 170, 255, 0.10);
+
+  transition: 0.25s ease;
+}
+
+#vehicleReportSection .action-buttons input[type="date"]:focus {
+  border-color: #59caff;
+
+  box-shadow:
+    0 0 0 3px rgba(50, 170, 255, 0.15),
+    0 0 15px rgba(50, 170, 255, 0.35);
+}
+
+/* TOMBOL */
+#vehicleReportSection .action-buttons button {
+  position: relative;
+
+  min-height: 39px;
+
+  padding: 9px 17px;
+
+  border-radius: 10px;
+
+  color: #effaff;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+
+  cursor: pointer;
+
+  background: linear-gradient(
+    145deg,
+    #238ed0,
+    #07518d 65%,
+    #06365f
+  );
+
+  border: 1px solid rgba(170, 225, 255, 0.65);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 3px rgba(0, 0, 0, 0.25),
+    0 5px 0 #052c4c,
+    0 8px 13px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(30, 155, 255, 0.20);
+
+  transition: all 0.2s ease;
+}
+
+#vehicleReportSection .action-buttons button:hover {
+  transform: translateY(-3px);
+
+  background: linear-gradient(
+    145deg,
+    #43bdff,
+    #0877bd
+  );
+
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.55),
+    0 7px 0 #06416b,
+    0 12px 18px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(50, 180, 255, 0.55);
+}
+
+#vehicleReportSection .action-buttons button:active {
+  transform: translateY(3px);
+
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.4),
+    0 2px 0 #052c4c;
+}
+
+/* =========================================================
+   KONTTAINER TABEL
+========================================================= */
+
+#vehicleReportSection .table-header,
+#vehicleReportSection .table-body {
+  position: relative;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  border-radius: 13px;
+}
+
+/* HEADER TETAP */
+#vehicleReportSection .table-header {
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    rgba(30, 130, 190, 0.48),
+    rgba(5, 35, 65, 0.90)
+  );
+
+  border: 1px solid rgba(140, 215, 255, 0.48);
+
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.22),
+    0 5px 12px rgba(0, 0, 0, 0.30);
+}
+
+#vehicleReportSection .table-header table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* HEADER TH */
+#vehicleReportSection .table-header th {
+  padding: 14px 12px;
+
+  color: #eaf8ff;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-align: center;
+  letter-spacing: 0.8px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(75, 175, 230, 0.32),
+    rgba(5, 45, 80, 0.65)
+  );
+
+  border-right: 1px solid rgba(180, 225, 255, 0.18);
+
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================================
+   BODY TABEL SCROLL
+========================================================= */
+
+#vehicleReportSection .table-body {
+  max-height: 70vh;
+
+  margin-top: 5px;
+
+  overflow-y: auto;
+  overflow-x: auto;
+
+  background: rgba(3, 14, 30, 0.50);
+
+  border: 1px solid rgba(140, 205, 255, 0.28);
+
+  box-shadow:
+    inset 0 3px 12px rgba(0, 0, 0, 0.40),
+    0 5px 15px rgba(0, 0, 0, 0.25);
+
+  scrollbar-width: thin;
+  scrollbar-color: #258cc8 rgba(5, 20, 40, 0.65);
+}
+
+#vehicleReportSection .table-body table {
+  width: 100%;
+
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  color: #dcefff;
+
+  font-size: 12px;
+}
+
+/* SEL TABEL */
+#vehicleReportSection .table-body td {
+  padding: 11px 12px;
+
+  text-align: center;
+
+  border: 1px solid rgba(150, 205, 255, 0.13);
+
+  background: rgba(15, 42, 68, 0.38);
+
+  transition: 0.2s ease;
+}
+
+/* BARIS BERGANTIAN */
+#vehicleReportSection .table-body tr:nth-child(even) td {
+  background: rgba(55, 110, 150, 0.15);
+}
+
+/* HOVER BARIS */
+#vehicleReportSection .table-body tr:hover td {
+  background: rgba(35, 145, 220, 0.25);
+
+  color: #ffffff;
+
+  box-shadow:
+    inset 0 0 12px rgba(80, 180, 255, 0.12);
+}
+
+/* SCROLLBAR CHROME */
+#vehicleReportSection .table-body::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+#vehicleReportSection .table-body::-webkit-scrollbar-track {
+  background: rgba(3, 15, 30, 0.85);
+  border-radius: 10px;
+}
+
+#vehicleReportSection .table-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #57c9ff,
+    #1269a7
+  );
+
+  border: 2px solid rgba(5, 20, 40, 0.7);
+  border-radius: 10px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  #vehicleReportSection {
+    padding: 14px;
+    border-radius: 17px;
+  }
+
+  #vehicleReportSection .action-buttons {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  #vehicleReportSection .action-buttons label {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #vehicleReportSection .action-buttons input[type="date"] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #vehicleReportSection .action-buttons button {
+    flex: 1;
+    padding: 9px 8px;
+    font-size: 10px;
+  }
+
+  #vehicleReportSection .table-header th,
+  #vehicleReportSection .table-body td {
+    padding: 9px 7px;
+    font-size: 10px;
+  }
+
+  #vehicleReportSection .table-body {
+    max-height: 65vh;
+  }
+}
+
+
+/* =========================================================
+   HORIZONTAL VEHICLE REPORT MATRIX
+========================================================= */
+
+#vehicleReportSection .table-header table,
+#vehicleReportSection .table-body table {
+  width: max-content;
+  min-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+#vehicleReportSection .table-header th,
+#vehicleReportSection .table-body td {
+  box-sizing: border-box;
+  min-width: 90px;
+  width: 90px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* KOLOM KENDARAAN (Header, Body, dan Total disamakan) */
+#vehicleReportSection .vehicle-sticky-col,
+#vehicleReportSection .vehicle-name-cell,
+#vehicleReportSection .vehicle-grand-total td:first-child {
+  width: 220px !important;       /* Silakan sesuaikan angkanya jika masih kurang */
+  min-width: 220px !important;   
+  max-width: 220px !important;   
+}
+
+/* NAMA KENDARAAN */
+#vehicleReportSection .vehicle-name-cell {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+
+  color: #75d4ff;
+  font-weight: 800;
+
+  background: rgba(5, 36, 65, 0.98) !important;
+
+  text-align: left !important;
+  padding-left: 15px !important;
+
+  border-right: 2px solid rgba(75, 190, 255, 0.5) !important;
+}
+
+/* KOLOM TOTAL */
+#vehicleReportSection .vehicle-total-col,
+#vehicleReportSection .vehicle-total-cell {
+  width: 105px;
+  min-width: 105px;
+
+  background: rgba(0, 100, 155, 0.38) !important;
+
+  color: #7ee5ff !important;
+  font-weight: 900;
+}
+
+/* DATA BBM TERISI */
+#vehicleReportSection .vehicle-has-data {
+  color: #8be8ff;
+  font-weight: 700;
+}
+
+/* DATA KOSONG */
+#vehicleReportSection .vehicle-zero {
+  color: rgba(190, 210, 225, 0.35);
+}
+
+/* TOTAL KESELURUHAN */
+#vehicleReportSection .vehicle-grand-total td {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 115, 180, 0.98),
+    rgba(3, 48, 85, 0.98)
+  ) !important;
+
+  color: #ffffff !important;
+  font-weight: 900;
+
+  border-top: 2px solid #55caff;
+  text-shadow: 0 0 8px rgba(80, 200, 255, 0.5);
+}
+
+#vehicleReportSection .vehicle-grand-total td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+/* SCROLL HORIZONTAL */
+#vehicleReportSection .table-body {
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* =========================================================
+   FINAL FIX - GARIS KOLOM HEADER DAN BODY
+========================================================= */
+
+#vehicleReportSection .table-header table,
+#vehicleReportSection .table-body table {
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+}
+
+/* Lebar kolom kendaraan */
+#vehicleReportSection .table-header th.vehicle-sticky-col,
+#vehicleReportSection .table-body td.vehicle-name-cell {
+  width: 220px !important;
+  min-width: 220px !important;
+  max-width: 220px !important;
+  box-sizing: border-box !important;
+}
+
+/* Lebar kolom tanggal */
+#vehicleReportSection .table-header th.vehicle-date-col,
+#vehicleReportSection .table-body td:not(.vehicle-name-cell):not(.vehicle-total-cell) {
+  width: 90px !important;
+  min-width: 90px !important;
+  max-width: 90px !important;
+  box-sizing: border-box !important;
+}
+
+/* Lebar kolom total */
+#vehicleReportSection .table-header th.vehicle-total-col,
+#vehicleReportSection .table-body td.vehicle-total-cell {
+  width: 105px !important;
+  min-width: 105px !important;
+  max-width: 105px !important;
+  box-sizing: border-box !important;
+}
